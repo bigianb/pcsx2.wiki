@@ -26,7 +26,7 @@ We need the wx-config binary and as this is a link to /etc/alternatives we want 
  git clone git@github.com:bigianb/pcsx2.git
  cd pcsx2
  git checkout MacOS
- git submodule --init --recursive
+ git submodule update --init --recursive
  ```
 
  Toolchain
