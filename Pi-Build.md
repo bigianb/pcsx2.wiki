@@ -1,0 +1,55 @@
+
+Raspberry pi set-up as raspberrypi on the network with packages installed such that cmake will configure without error.
+
+Ubuntu 21.04
+============
+
+audo apt-get install git cmake
+sudo apt-get install gcc-arm-linux-gnueabihf g++-arm-linux-gnueabihf
+
+mkdir ~/piroot
+rsync -rltu pi@raspberrypi:/usr ~/piroot
+
+Need to fix up the bin files that are linked to /etc/alternatives like wx-config
+
+rsync -rLtu pi@raspberrypi:/usr/bin/wx-config ~/piroot/usr/bin/wx-config
+
+ 
+ mkdir ~/dev
+ cd dev
+ git clone git@github.com:bigianb/pcsx2.git
+ cd pcsx2
+ git checkout MacOS
+ git submodule --init --recursive
+ 
+ Toolchain
+ =========
+ 
+create toolchain file in ~/dev called rpi_toolchain.txt with this content
+
+
+```
+set(CMAKE_SYSTEM_NAME Linux)
+set(CMAKE_SYSTEM_PROCESSOR arm)
+
+set(CMAKE_SYSROOT /home/<username>/piroot)
+set(CMAKE_STAGING_PREFIX /home/<username>/stage)
+set(CMAKE_LIBRARY_ARCHITECTURE arm-linux-gnueabihf)
+set(wxWidgets_CONFIG_OPTIONS --prefix=/home/<username>/piroot/usr)
+
+set(CMAKE_C_COMPILER arm-linux-gnueabihf-gcc)
+set(CMAKE_CXX_COMPILER arm-linux-gnueabihf-g++)
+
+set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY NEVER)
+set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE NEVER)
+set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE NEVER) 
+```
+
+Configure
+=========
+
+cd ~/dev
+mkdir pcsx2_rpi_build
+cd pcsx2_rpi_build
+cmake -DCMAKE_TOOLCHAIN_FILE=../rpi_toolchain.txt ../pcsx2
