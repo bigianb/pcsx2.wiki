@@ -63,4 +63,4 @@ cd pcsx2_rpi_build
 cmake -DCMAKE_TOOLCHAIN_FILE=../rpi_toolchain.txt ../pcsx2
 ```
 
-If youǘe having problems then --debug-find is a useful cmake option
+If you´re having problems then --debug-find is a useful cmake option
