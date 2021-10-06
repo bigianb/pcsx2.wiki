@@ -47,10 +47,10 @@ set(wxWidgets_CONFIG_OPTIONS --prefix=/home/<username>/piroot/usr)
 set(CMAKE_C_COMPILER arm-linux-gnueabihf-gcc)
 set(CMAKE_CXX_COMPILER arm-linux-gnueabihf-g++)
 
-set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
-set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY NEVER)
-set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE NEVER)
-set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE NEVER) 
+set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY) 
 ```
 
 Configure
@@ -62,3 +62,5 @@ mkdir pcsx2_rpi_build
 cd pcsx2_rpi_build
 cmake -DCMAKE_TOOLCHAIN_FILE=../rpi_toolchain.txt ../pcsx2
 ```
+
+If youǘe having problems then --debug-find is a useful cmake option
