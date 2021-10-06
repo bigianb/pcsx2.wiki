@@ -10,9 +10,13 @@ sudo apt-get install git cmake
 sudo apt-get install gcc-arm-linux-gnueabihf g++-arm-linux-gnueabihf
 
 mkdir ~/piroot
-rsync -rltu pi@raspberrypi:/usr ~/piroot
+mkdir ~/piroot/usr
+mkdir ~/piroot/usr/bin
+
+rsync -rltu pi@raspberrypi:/usr/lib ~/piroot/usr
+rsync -rltu pi@raspberrypi:/usr/include ~/piroot/include
 ```
-Need to fix up the bin files that are linked to /etc/alternatives like wx-config
+We need the wx-config binary and as this is a link to /etc/alternatives we want to resolve the link too.
 
     rsync -rLtu pi@raspberrypi:/usr/bin/wx-config ~/piroot/usr/bin/wx-config
 
