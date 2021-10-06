@@ -1,27 +1,30 @@
 
 Raspberry pi set-up as raspberrypi on the network with packages installed such that cmake will configure without error.
 
+Next we set-up a Linux VM to act as the cross compile host
+
 Ubuntu 21.04
 ============
-
-audo apt-get install git cmake
+```
+sudo apt-get install git cmake
 sudo apt-get install gcc-arm-linux-gnueabihf g++-arm-linux-gnueabihf
 
 mkdir ~/piroot
 rsync -rltu pi@raspberrypi:/usr ~/piroot
-
+```
 Need to fix up the bin files that are linked to /etc/alternatives like wx-config
 
-rsync -rLtu pi@raspberrypi:/usr/bin/wx-config ~/piroot/usr/bin/wx-config
+    rsync -rLtu pi@raspberrypi:/usr/bin/wx-config ~/piroot/usr/bin/wx-config
 
- 
+ ```
  mkdir ~/dev
  cd dev
  git clone git@github.com:bigianb/pcsx2.git
  cd pcsx2
  git checkout MacOS
  git submodule --init --recursive
- 
+ ```
+
  Toolchain
  =========
  
@@ -49,7 +52,9 @@ set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE NEVER)
 Configure
 =========
 
+```
 cd ~/dev
 mkdir pcsx2_rpi_build
 cd pcsx2_rpi_build
 cmake -DCMAKE_TOOLCHAIN_FILE=../rpi_toolchain.txt ../pcsx2
+```
