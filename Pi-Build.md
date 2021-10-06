@@ -20,6 +20,11 @@ We need the wx-config binary and as this is a link to /etc/alternatives we want 
 
     rsync -rLtu pi@raspberrypi:/usr/bin/wx-config ~/piroot/usr/bin/wx-config
 
+we also need the libs at /lib so do:
+
+    cd ~/piroot
+    ln -s usr/lib lib
+
  ```
  mkdir ~/dev
  cd dev
