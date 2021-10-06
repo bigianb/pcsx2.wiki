@@ -6,7 +6,7 @@ Next we set-up a Linux VM to act as the cross compile host
 Ubuntu 21.04
 ============
 ```
-sudo apt-get install git cmake
+sudo apt-get install git cmake libglib2.0-dev
 sudo apt-get install gcc-arm-linux-gnueabihf g++-arm-linux-gnueabihf
 
 mkdir ~/piroot
