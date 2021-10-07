@@ -15,6 +15,7 @@ mkdir ~/piroot/usr/bin
 
 rsync -rltu pi@raspberrypi:/usr/lib ~/piroot/usr
 rsync -rltu pi@raspberrypi:/usr/include ~/piroot/include
+rsync -rltu pi@raspberrypi:/opt ~/piroot
 ```
 We need the wx-config binary and as this is a link to /etc/alternatives we want to resolve the link too.
 
