@@ -55,7 +55,7 @@ set(CMAKE_CXX_COMPILER arm-linux-gnueabihf-g++)
 
 set(CMAKE_C_FLAGS_INIT "-march=armv7+fp -mfpu=neon")
 set(CMAKE_CXX_FLAGS_INIT "-march=armv7+fp -mfpu=neon")
-set(CMAKE_EXE_LINKER_FLAGS_INIT "-march=armv7+fp -mfpu=neon")
+set(CMAKE_EXE_LINKER_FLAGS_INIT "-march=armv7+fp -mfpu=neon -Wl,rpath-link=/home/<username>/piroot/opt/vc/lib")
 
 set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
 set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
