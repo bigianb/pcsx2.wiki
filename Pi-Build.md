@@ -63,8 +63,8 @@ set(CMAKE_STAGING_PREFIX /home/<username>/stage)
 set(CMAKE_LIBRARY_ARCHITECTURE arm-linux-gnueabihf)
 set(wxWidgets_CONFIG_OPTIONS --prefix=/home/<username>/piroot/usr)
 
-set(CMAKE_C_COMPILER arm-linux-gnueabihf-gcc)
-set(CMAKE_CXX_COMPILER arm-linux-gnueabihf-g++)
+set(CMAKE_C_COMPILER arm-linux-gnueabihf-gcc-8)
+set(CMAKE_CXX_COMPILER arm-linux-gnueabihf-g++-8)
 
 set(CMAKE_C_FLAGS_INIT "-march=armv7+fp -mfpu=neon")
 set(CMAKE_EXE_LINKER_FLAGS_INIT "-march=armv7+fp -mfpu=neon -Wl,-rpath-link=/opt/vc/lib")
