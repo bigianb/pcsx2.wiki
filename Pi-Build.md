@@ -26,6 +26,19 @@ we also need the libs at /lib so do:
     cd ~/piroot
     ln -s usr/lib lib
 
+We then need to fix up some dangling links
+    cd ~/piroot/usr/lib/arm-linux-gnueabihf
+
+    rm libpthread.so
+    ln -s libpthread.so.0 libpthread.so
+
+    rm libm.so
+    ln -s libm.so.6 libm.so
+
+    rm libz.so
+    ln -s libz.so.1 libz.so
+
+
  ```
  mkdir ~/dev
  cd dev
