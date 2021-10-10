@@ -7,7 +7,7 @@ Ubuntu 21.04
 ============
 ```
 sudo apt-get install git cmake libglib2.0-dev
-sudo apt-get install g++-8-arm-linux-gnueabihf
+sudo apt-get install g++-8-arm-linux-gnueabihf g++-8-multilib-arm-linux-gnueabihf
 
 mkdir ~/piroot
 mkdir ~/piroot/usr
