@@ -38,6 +38,9 @@ We then need to fix up some dangling links
     rm libz.so
     ln -s libz.so.1 libz.so
 
+somewhat oddly, libstdc++.so does not exist so we need that too:
+
+    ln -s libstdc++.so.6 libstdc++.so
 
  ```
  mkdir ~/dev
